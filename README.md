@@ -160,6 +160,14 @@ npx skills@latest add vinvcn/mattpocock-skills-zh-CN -a <agent>  # cursor, openc
 
 安装器询问要取哪些 skills 时，确保包含 `setup-matt-pocock-skills`。更新：运行 `npx skills@latest update`，并重新运行 `add` 以获取新增的 skills。
 
+如果想精确安装某个 skill 在某个 commit 时的版本，锁定安装器并传入完整 SHA：
+
+```bash
+npx skills@1.10.1 add https://github.com/vinvcn/mattpocock-skills-zh-CN/tree/<full-sha>/skills/engineering/domain-modeling --copy
+```
+
+`skills-lock.json` 会记录它来自的 commit。
+
 </details>
 
 #### 2. 运行 `/setup-matt-pocock-skills`
@@ -302,7 +310,6 @@ AI 时代也是一样。你和 agent 之间存在沟通缺口。修复方式是�
 - **[tdd](./skills/engineering/tdd/SKILL.md)** - 使用 red-green-refactor 循环做 test-driven development；一次一个 vertical slice 地构建功能或修复 bug。
 - **[domain-modeling](./skills/engineering/domain-modeling/SKILL.md)** - 主动构建和打磨项目 domain model：挑战术语、用 edge-case scenarios 做压力测试，并内联更新 `GLOSSARY.md` 与 ADRs。
 - **[codebase-design](./skills/engineering/codebase-design/SKILL.md)** - 设计 deep modules 的共享纪律和词汇：小 interface、clean seam、通过 interface 测试。
-- **[talk-in-uml](./skills/engineering/talk-in-uml/SKILL.md)** - 用 UML 2.5.1 沟通软件设计：选择最小图种，输出准确语义的 PlantUML 文本，讨论结构、交互、状态与部署。
 - **[code-review](./skills/engineering/code-review/SKILL.md)** - 对 fixed point 以来的 diff 做双轴 review：Standards 与 Spec 分开检查，并用并行 sub-agents 运行。
 - **[pr](./skills/engineering/pr/SKILL.md)** - PR 正文应有的形态：用最小的可视化 summary 讲清变更，附上证明它有效的 before/after 证据，再做一次合并风险判断（单向门还是双向门，外加 blast radius）。
 - **[wizard](./skills/engineering/wizard/SKILL.md)** - 生成一个交互式 bash wizard，带人走过只有人才能完成的步骤：provisioning infrastructure、设置 credentials 或 CI secrets、操作陌生的第三方 dashboard，或执行一次性 migration/cutover。
@@ -337,4 +344,3 @@ AI 时代也是一样。你和 agent 之间存在沟通缺口。修复方式是�
 - **[git-guardrails-claude-code](./skills/misc/git-guardrails-claude-code/SKILL.md)** - 设置 Claude Code hooks，在危险 git 命令（push、reset --hard、clean 等）执行前阻止它们。
 - **[migrate-to-shoehorn](./skills/misc/migrate-to-shoehorn/SKILL.md)** - 将测试文件中的 `as` 类型断言迁移到 @total-typescript/shoehorn。
 - **[scaffold-exercises](./skills/misc/scaffold-exercises/SKILL.md)** - 创建包含 sections、problems、solutions 和 explainers 的练习目录结构。
-- **[setup-pre-commit](./skills/misc/setup-pre-commit/SKILL.md)** - 设置 Husky pre-commit hooks，集成 lint-staged、Prettier、type checking 和 tests。

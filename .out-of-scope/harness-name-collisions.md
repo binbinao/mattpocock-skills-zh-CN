@@ -8,7 +8,9 @@ Harness 一直在新增内置功能，而每个 harness 各自挑选名字。每
 
 Harness 如何解析两个同名的东西，是 harness 的行为，不是 skill 的。无论解析成哪个，skill 文本都是正确的。
 
-出路是带命名空间的调用。Claude Code plugin 会把每个 skill 都挂在它的 plugin 名下，所以你随时都能显式调用到我们的：
+在 Claude Code 中，最简单的修复是关闭内置 skills：在 `~/.claude/settings.json` 中设置 `"disableBundledSkills": true`。这样每个名称只指向一个 skill，包括我们的某个 skill 用裸名调用另一个 skill 时。
+
+否则，出路是带命名空间的调用。Claude Code plugin 会把每个 skill 都挂在它的 plugin 名下，所以你随时都能显式调用到我们的：
 
 ```
 /mattpocock-skills:research

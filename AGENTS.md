@@ -16,7 +16,21 @@ Skills 按 bucket folder 组织在 `skills/` 下：
 
 每个 `SKILL.md` 要么是 user-invoked（frontmatter 中设置 `disable-model-invocation: true`，并在 `agents/openai.yaml` 中设置 `policy.allow_implicit_invocation: false`，只能由人类显式调用），要么是 model-invoked（模型和用户都可以调用）。完整定义、description 约定，以及为什么 user-invoked skill 可以调用 model-invoked skills 但不能调用另一个 user-invoked skill，见 [docs/invocation.md](./docs/invocation.md)。
 
-本仓库也是一个单 plugin 的 Claude Code marketplace：`.claude-plugin/marketplace.json` 列出唯一的 `mattpocock-skills` plugin。修改 `.claude-plugin/plugin.json` 或 marketplace manifest 后，运行 `claude plugin validate . --strict`。Plugin 的公开 skill 集合继续遵循本仓库 bucket 规则。
+`engineering/` 和 `productivity/` 中的每个 skill 还在 `docs/<bucket>/<skill-name>.md` 有一个面向人的 docs 页面（docs 目录镜像这两个 bucket 文件夹）。新增、重命名或改变推广 skill 的行为时，参照 [docs/writing-docs.md](./docs/writing-docs.md) 创建或重新同步它的 docs 页面。
+
+[`ask-matt`](./skills/engineering/ask-matt/SKILL.md) 是映射所有 user-reachable skills 及其关系的 router。新增、重命名、移除 user-reachable skill，或改变它在 flow 中的定位时，重新阅读 `ask-matt` 的 `SKILL.md` 并更新它，避免路由指向不存在的 skill 或漏掉新 skill。
+
+安装命令以 [docs/install-block.md](./docs/install-block.md) 为准：修改安装文案时先改这里，再同步到 README。
+
+要把 `deprecated/` 之外的每个 skill 链接进本机 `~/.claude/skills`，运行 `scripts/link-skills.sh`。每个条目都是指向本仓库的 symlink，`git pull` 会让已安装的 skills 保持最新；新增、移除或重命名 skill 后重新运行该脚本。
+
+本仓库也是一个单 plugin 的 marketplace：`.claude-plugin/marketplace.json` 列出唯一的 `mattpocock-skills` plugin。所有以 plugin 形式安装本仓库的 agent（包括 Claude Code）都从这个 marketplace 安装，并在 `.claude-plugin/plugin.json` 的 `version` 变化后获得更新。修改 `.claude-plugin/plugin.json` 或 marketplace manifest 后，运行 `claude plugin validate . --strict`。Plugin 的公开 skill 集合继续遵循本仓库 bucket 规则。
+
+## Agent skills
+
+### Triage labels
+
+Triage label 的规范名称保持不变，映射见 [`docs/agents/triage-labels.md`](./docs/agents/triage-labels.md)。issues 按 [`SCOPE.md`](./SCOPE.md) 的标准判定。
 
 ## 贡献规则
 
